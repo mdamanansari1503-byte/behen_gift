@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan! 💖</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%);
+            font-family: 'Poppins', sans-serif;
+            transition: background 0.8s ease;
+            flex-direction: column;
+            padding: 30px 20px;
+            overflow-x: hidden;
+            gap: 25px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 550px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            z-index: 2;
+        }
+
+        /* Glassmorphism Card Style */
+        .card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 35px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        /* 1. Rakhi Top Banner */
+        .rakhi-banner {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 20px 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.7rem;
+            color: #d90429;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.9);
+            font-weight: 700;
+        }
+
+        .rakhi-subtitle {
+            font-size: 0.95rem;
+            color: #4a4e69;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* 2. Virtual Rituals Styling */
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #8d99ae;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .ritual-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .ritual-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #ff477e;
+            border-radius: 18px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            text-align: center;
+        }
+
+        .ritual-btn:hover {
+            transform: scale(1.05);
+            background: #fff;
+        }
+
+        .ritual-icon {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .ritual-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #b7094c;
+        }
+
+        .ritual-display-box {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 15px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: #2b2d42;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px dashed #d90429;
+            gap: 10px;
+        }
+
+        .ritual-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #ff477e;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        /* 3. 100 Reasons Card Styling */
+        .counter-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff477e;
+            color: white;
+            padding: 6px 22px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(255, 71, 126, 0.3);
+        }
+
+        .reason-text {
+            font-family: 'Caveat', cursive;
+            font-size: 2.1rem;
+            color: #2b2d42;
+            margin: 15px 0 25px 0;
+            font-weight: 600;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+            line-height: 1.3;
+            padding: 0 10px;
+        }
+
+        /* 4. Mini Sibling Game Styling */
+        .quiz-container {
+            text-align: left;
+        }
+
+        .quiz-question {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #2b2d42;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-opt-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(217, 4, 41, 0.3);
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt-btn:hover {
+            background: #ff477e;
+            color: white;
+            border-color: #ff477e;
+        }
+
+        .quiz-feedback {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #d90429;
+            text-align: center;
+            margin-bottom: 12px;
+            min-height: 35px;
+        }
+
+        /* Common Buttons & Footer */
+        .primary-btn {
+            background: linear-gradient(135deg, #ff477e 0%, #ff758c 100%);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 71, 126, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(255, 71, 126, 0.6);
+        }
+
+        .footer-note {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- 1. TOP: Rakhi Greeting Banner -->
+        <div class="rakhi-banner">
+            <h1 class="header-title">Happy Raksha Bandhan! 🪢✨</h1>
+            <div class="rakhi-subtitle">Celebrating the sweetest bond of love & protection ❤️</div>
+        </div>
+
+        <!-- 2. NEXT: Virtual Rituals (Tika, Rakhi, Sweets) -->
+        <div class="card">
+            <div class="section-title">Virtual Celebration Rituals 🪔</div>
+            <div class="ritual-grid">
+                <button class="ritual-btn" onclick="performRitual('tika')">
+                    <span class="ritual-icon">🔴</span>
+                    <span class="ritual-name">Apply Tika</span>
+                </button>
+                <button class="ritual-btn" onclick="performRitual('rakhi')">
+                    <span class="ritual-icon">🪢</span>
+                    <span class="ritual-name">Tie Rakhi</span>
+                </button>
+                <button class="ritual-btn" onclick="performRitual('sweet')">
+                    <span class="ritual-icon">🍬</span>
+                    <span class="ritual-name">Feed Sweet</span>
+                </button>
+            </div>
+            <div class="ritual-display-box" id="ritualBox">
+                <span>Tap any ritual button above to begin! ✨</span>
+            </div>
+        </div>
+
+        <!-- 3. NEXT: 100 Reasons Card -->
+        <div class="card">
+            <div class="counter-badge" id="counter">Reason #1 of 100</div>
+            <div class="section-title">100 Reasons Why You Are The Best Sister</div>
+            <div class="reason-text" id="reasonBox">Loading reasons...</div>
+            <button class="primary-btn" onclick="nextReason()">Next Reason 🚀</button>
+        </div>
+
+        <!-- 4. NEXT: Sibling Fun Quiz Game -->
+        <div class="card">
+            <div class="section-title">Sibling Fun Quiz 🎯</div>
+            <div class="quiz-container">
+                <div class="quiz-question" id="qText">Question loading...</div>
+                <div class="quiz-options" id="qOptions"></div>
+            </div>
+            <div class="quiz-feedback" id="qFeedback"></div>
+            <button class="primary-btn" id="nextQuizBtn" style="display: none;" onclick="loadNextQuiz()">Next Question ➡️</button>
+        </div>
+
+        <div class="footer-note">Made with ❤️ just for you</div>
+    </div>
+
+    <script>
+        // Virtual Rituals Logic (Simple Red Tika Line Image updated)
+        function performRitual(type) {
+            const ritualBox = document.getElementById("ritualBox");
+            if(type === 'tika') {
+                ritualBox.innerHTML = `
+                    <img src="https://images.unsplash.com/photo-1609137144813-7d944136906a?q=80&w=300&auto=format&fit=crop" alt="Simple Tika" class="ritual-img">
+                    <span>✨ Applied sacred Roli & Chawal Tika! May you always be protected & blessed. ❤️</span>
+                `;
+            } else if(type === 'rakhi') {
+                ritualBox.innerHTML = `
+                    <img src="https://i.pinimg.com/236x/61/37/70/613770d5e0743bba2267fb76f2a0476d.jpg?nii=t" alt="Rakhi Ritual" class="ritual-img">
+                    <span>🪢 Tied the sacred thread of unbreakable protection and care! Happy Rakhi! 🌟</span>
+                `;
+            } else if(type === 'sweet') {
+                ritualBox.innerHTML = `
+                    <img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?q=80&w=300&auto=format&fit=crop" alt="Indian Sweets" class="ritual-img">
+                    <span>🍬 Fed you your favorite sweets! Let's keep sharing all our sweet & sour moments! 😋</span>
+                `;
+            }
+        }
+
+        // 100 Reasons Array & Logic
+        const reasons = [
+            "You always care for me. ❤️", "You understand me without many words.", "You make boring days fun.",
+            "You always have my back.", "You know how to make me smile.", "You listen to my nonsense. 😂",
+            "You give the best advice.", "You are always there when I need you.", "You believe in me.",
+            "You motivate me to do better.", "You know my secrets. 🤫", "You still love me despite my annoying habits. 😂",
+            "You fight with me but never leave me alone.", "You can turn my bad mood into a good one.", "You make our home happier.",
+            "You celebrate my little achievements.", "You support my dreams.", "You correct me when I'm wrong.",
+            "You worry about me.", "You genuinely want the best for me.", "You know when something is bothering me.",
+            "You can make me laugh at the worst times.", "You are one of my biggest supporters.", "You make memories unforgettable.",
+            "You know my favourite things.", "You tolerate my stupid jokes. 😭", "You never let me feel alone.",
+            "You protect me in your own way.", "You make ordinary moments special.", "You are someone I can trust.",
+            "You know the real me.", "You accept me as I am.", "You remind me when I forget important things. 😂",
+            "You are honest with me.", "You know exactly how to annoy me. 😤😂", "You also know exactly how to make it up.",
+            "You share your happiness with me.", "You care about my future.", "You make family moments better.",
+            "You always have a special place in my heart. ❤️", "You make me feel important.", "You notice the little things.",
+            "You remember things I forget.", "You are my partner in countless memories.", "You have seen my funniest side. 😂",
+            "You have seen my worst moods too.", "You still choose to love me.", "You make me feel understood.",
+            "You encourage me when I doubt myself.", "You never stop caring.", "You make me laugh without even trying.",
+            "You know when I need someone to talk to.", "You are strong when I need support.", "You are kind in your own way.",
+            "You make family feel like home.", "You always have something to say. 😂", "You make every celebration more fun.",
+            "You are part of my best memories.", "You give me reasons to smile.", "You make life a little easier.",
+            "You know my childhood stories.", "You have grown up with me.", "You have watched me change.",
+            "You still remember the little version of me. 🥹", "You have shared countless laughs with me.", "You have shared countless arguments with me. 😂",
+            "You forgive me.", "You know how stubborn I can be.", "You don't give up on me.",
+            "You always want me to be happy.", "You make me feel lucky to have a sister.", "You are one of the people I can always count on.",
+            "You make difficult days easier.", "You make good days even better.", "You are my forever family. ❤️",
+            "You are part of my story.", "You make memories that I'll always remember.", "You teach me things without realizing it.",
+            "You help me become a better person.", "You know how to cheer me up.", "You can make me laugh with just one look. 😂",
+            "You understand our family craziness.", "You know all my embarrassing moments. 😭", "You don't let me forget my mistakes. 😂",
+            "You are always ready for another argument. 😤", "You are also always ready to make peace. ❤️", "You make sibling life interesting.",
+            "You are irreplaceable.", "You are someone I'll always be grateful for.", "You are genuinely special to me.",
+            "Because you are you. ❤️", "Because no one can replace you.", "Because our bond is one of a kind.",
+            "Because every memory with you matters.", "Because I can always call you my sister.", "Because you make my life brighter.",
+            "Because having you in my life is a blessing. 🫶", "Because no matter how much we fight, we're still family.",
+            "Because I'll always be your annoying brother. 😂", "Because you're my sister—and that's more than enough. ❤️🪢"
+        ];
+
+        const gradients = [
+            "linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%)",
+            "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)",
+            "linear-gradient(135deg, #fbc531 0%, #f5cd79 100%)",
+            "linear-gradient(135deg, #ff8177 0%, #cf556c 78%, #b12a5b 100%)",
+            "linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)",
+            "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+            "linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)",
+            "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
+        ];
+
+        let currentIndex = 0;
+
+        function nextReason() {
+            currentIndex = (currentIndex + 1) % reasons.length;
+            const reasonBox = document.getElementById("reasonBox");
+            const counter = document.getElementById("counter");
+            
+            reasonBox.style.opacity = 0;
+            reasonBox.style.transform = "scale(0.95)";
+            
+            setTimeout(() => {
+                reasonBox.innerText = reasons[currentIndex];
+                counter.innerText = `Reason #${currentIndex + 1} of 100`;
+                reasonBox.style.opacity = 1;
+                reasonBox.style.transform = "scale(1)";
+            }, 150);
+
+            const randomGradient = gradients[Math.floor(Math.random() * gradients.length)];
+            document.body.style.background = randomGradient;
+        }
+
+        // Mini Sibling Quiz Logic with manual Next button control
+        const quizData = [
+            {
+                q: "Sbse jyada pyar koon krta hai?",
+                options: ["Me (Obviously)", "You Always! 😂"],
+                correct: 1
+            },
+            {
+                q: "Sbse jyada cute koon hai?",
+                options: ["Obviously Me 😎", "Definitely You 🙄"],
+                correct: 0
+            },
+            {
+                q: "Maza aaya na mera gift?",
+                options: ["Yes, bahut zyada! ❤️", "Bilkul! 🎁"],
+                correct: 0
+            }
+        ];
+
+        let currentQuiz = 0;
+
+        function loadQuiz() {
+            if(currentQuiz >= quizData.length) currentQuiz = 0;
+            const data = quizData[currentQuiz];
+            document.getElementById("qText").innerText = `Q${currentQuiz + 1}: ${data.q}`;
+            const optBox = document.getElementById("qOptions");
+            optBox.innerHTML = "";
+            document.getElementById("qFeedback").innerText = "";
+            document.getElementById("nextQuizBtn").style.display = "none";
+
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "quiz-opt-btn";
+                btn.innerText = opt;
+                btn.onclick = () => checkQuiz(idx, data.correct);
+                optBox.appendChild(btn);
+            });
+        }
+
+        function checkQuiz(selected, correct) {
+            const feedback = document.getElementById("qFeedback");
+            const optButtons = document.querySelectorAll(".quiz-opt-btn");
+            
+            // Disable buttons after selection so user can see result
+            optButtons.forEach(btn => btn.disabled = true);
+
+            if(selected === correct) {
+                feedback.innerText = "🎉 Haha, absolutely true! High five! 🙌";
+            } else {
+                feedback.innerText = "❌ Jhuth mat bolo, sach yahi hai! 😂❤️";
+            }
+            
+            // Show manual next button instead of auto-changing
+            document.getElementById("nextQuizBtn").style.display = "inline-block";
+        }
+
+        function loadNextQuiz() {
+            currentQuiz++;
+            if (currentQuiz >= quizData.length) {
+                currentQuiz = 0;
+            }
+            loadQuiz();
+        }
+
+        // Initial setup execution safely
+        window.onload = function() {
+            document.getElementById("reasonBox").innerText = reasons[0];
+            document.getElementById("counter").innerText = `Reason #1 of 100`;
+            loadQuiz();
+        };
+    </script>
+</body>
+</html>
